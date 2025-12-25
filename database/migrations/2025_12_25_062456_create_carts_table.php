@@ -6,27 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('carts', function (Blueprint $table) {
             $table->id();
-            // Menghubungkan ke tabel users (user_id)
+            // Milik User Siapa?
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
-
-            // Menghubungkan ke tabel products (product_id)
+            // Produk Apa?
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');
-
+            // Berapa Banyak?
             $table->integer('quantity')->default(1);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('carts');

@@ -45,9 +45,9 @@ Route::middleware('auth:api')->group(function () {
     // ----------------------------------
 
     // --- KERANJANG (CART) ---
-    Route::get('cart',        [CartController::class, 'index']);
-    Route::post('cart',       [CartController::class, 'store']);
-    Route::delete('cart/{id}',[CartController::class, 'destroy']);
+Route::get('cart',        [CartController::class, 'index']);
+Route::post('cart',       [CartController::class, 'store']);
+Route::delete('cart/{id}',[CartController::class, 'destroy']);
 
     // --- TRANSAKSI (CHECKOUT) ---
     // Yang baru (SESUAI JAVASCRIPT):

@@ -3,56 +3,84 @@
 namespace App\Http\Controllers;
 
 use App\Models\Cart;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-// use Illuminate\Support\Facades\DB; // Kita tidak perlu ini lagi karena pakai logika yang lebih aman
 
-class CartController extends Controller {
+class CartController extends Controller
+{
+    // 1. LIHAT ISI KERANJANG
+    public function index()
+    {
+        // Ambil data cart milik user yang sedang login
+        // 'with' digunakan untuk mengambil detail produk (nama, gambar, harga) sekaligus
+        $carts = Cart::with('product')
+                    ->where('user_id', Auth::id())
+                    ->orderByDesc('created_at')
+                    ->get();
 
-    // 1. LIHAT KERANJANG
-    public function index() {
-        $carts = Cart::with('product')->where('user_id', Auth::id())->get();
-        return response()->json(['data' => $carts]);
+        return response()->json([
+            'status' => 'success',
+            'data'   => $carts
+        ]);
     }
 
-    // 2. TAMBAH KE KERANJANG (Logika Diperbaiki)
-    public function store(Request $request) {
-        // Validasi input
+    // 2. TAMBAH KE KERANJANG
+    public function store(Request $request)
+    {
         $request->validate([
             'product_id' => 'required|exists:products,id',
-            'quantity' => 'required|integer|min:1'
+            'quantity'   => 'required|integer|min:1'
         ]);
 
-        // Cek apakah barang ini sudah ada di keranjang user?
-        $cart = Cart::where('user_id', Auth::id())
-                    ->where('product_id', $request->product_id)
-                    ->first();
+        $productId = $request->product_id;
+        $qty       = $request->quantity;
+        $userId    = Auth::id();
 
-        if ($cart) {
-            // JIKA SUDAH ADA: Tambahkan jumlahnya (Increment)
-            $cart->quantity += $request->quantity;
-            $cart->save();
+        // Cek Stok Produk Dulu
+        $product = Product::find($productId);
+        if ($product->stock < $qty) {
+            return response()->json(['message' => 'Stok tidak mencukupi'], 400);
+        }
+
+        // Cek: Apakah produk ini SUDAH ADA di keranjang user?
+        $existingCart = Cart::where('user_id', $userId)
+                            ->where('product_id', $productId)
+                            ->first();
+
+        if ($existingCart) {
+            // A. JIKA SUDAH ADA: Update jumlahnya saja
+            $existingCart->quantity += $qty;
+            $existingCart->save();
         } else {
-            // JIKA BELUM ADA: Buat baru
+            // B. JIKA BELUM ADA: Buat baris baru
             Cart::create([
-                'user_id' => Auth::id(),
-                'product_id' => $request->product_id,
-                'quantity' => $request->quantity
+                'user_id'    => $userId,
+                'product_id' => $productId,
+                'quantity'   => $qty
             ]);
         }
 
-        return response()->json(['message' => 'Masuk keranjang']);
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Produk berhasil masuk keranjang'
+        ], 201);
     }
 
-    // 3. HAPUS DARI KERANJANG
-    public function destroy($id) {
+    // 3. HAPUS ITEM DARI KERANJANG
+    public function destroy($id)
+    {
         $cart = Cart::where('user_id', Auth::id())->where('id', $id)->first();
 
-        if ($cart) {
-            $cart->delete();
-            return response()->json(['message' => 'Dihapus']);
+        if (!$cart) {
+            return response()->json(['message' => 'Item tidak ditemukan'], 404);
         }
 
-        return response()->json(['message' => 'Item tidak ditemukan'], 404);
+        $cart->delete();
+
+        return response()->json([
+            'status'  => 'success',
+            'message' => 'Item dihapus dari keranjang'
+        ]);
     }
 }
