@@ -241,6 +241,7 @@ window.handleUpdateProduct = async function(productId) {
     } catch (e) { Swal.fire('Error', 'Gagal update', 'error'); }
 };
 
+
 // --- 5. HISTORY TRANSAKSI ---
 async function loadHistory() {
     // Pastikan elemen ada (misal di halaman dashboard)
@@ -288,6 +289,8 @@ async function loadHistory() {
     } catch (error) {
         console.error("Error history:", error);
     }
+
+
 }
 
 // --- 6. AUTO RUN ---

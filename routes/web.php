@@ -35,3 +35,7 @@ Route::get('/cart', function () {
     return view('cart');
 });
 
+// Route untuk halaman detail produk berdasarkan slug
+Route::get('/dashboard/{slug}', function () {
+    return view('dashboard_detail'); // Kita akan buat file view ini
+});

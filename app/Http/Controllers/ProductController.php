@@ -12,7 +12,7 @@ class ProductController extends Controller
     // 1. LIST PRODUK (READ ALL)
     public function index(Request $request)
     {
-        $limit   = $request->input('limit', 10);
+        $limit   = $request->input('limit', 100);
         $search  = $request->input('search');
         $sortBy  = $request->input('sortBy', 'created_at');
         $orderBy = $request->input('orderBy', 'desc');
@@ -183,4 +183,6 @@ class ProductController extends Controller
             'message' => 'Product deleted successfully'
         ], 200);
     }
+
+
 }

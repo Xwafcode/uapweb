@@ -53,9 +53,11 @@
           </a>
         </div>
       </div>
-      <div class="w-full md:w-1/2 flex justify-center">
-        <img src="https://img.freepik.com/free-vector/supermarket-workers-loading-boxes-into-cart-store-warehouse-storage-flat-vector-illustration-logistics-delivery-service_74855-8739.jpg"
-             alt="Grosir Ilustrasi" class="w-full max-w-lg rounded-lg shadow-xl">
+      <<div class="w-full md:w-1/2 flex justify-center">
+    <img src="build/assets/HOME1.png"
+         alt="Grosir Ilustrasi"
+         class="w-full max-w-2xl rounded-lg">
+</div>
       </div>
     </div>
   </section>
@@ -66,21 +68,21 @@
       <h3 class="text-4xl font-bold text-[#002B5B] text-center mb-12">Kategori Produk</h3>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20">
         <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:scale-105">
-           <img src="https://source.unsplash.com/400x300/?restaurant,kitchen" class="w-full h-56 object-cover">
+           <img src="build/assets/HOREKA.jpg" class="w-full h-56 object-cover">
            <div class="p-6 text-center">
              <h4 class="font-bold text-lg text-[#002B5B]">Horeka</h4>
              <p class="text-gray-600 text-sm mt-2">Bahan baku premium untuk bisnis kuliner Anda.</p>
            </div>
         </div>
         <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:scale-105">
-           <img src="https://source.unsplash.com/400x300/?baby,milk" class="w-full h-56 object-cover">
+           <img src="build/assets/IBUANAK.jpg" class="w-full h-56 object-cover">
            <div class="p-6 text-center">
              <h4 class="font-bold text-lg text-[#002B5B]">Ibu & Anak</h4>
              <p class="text-gray-600 text-sm mt-2">Perlengkapan bayi dan nutrisi terbaik.</p>
            </div>
         </div>
         <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:scale-105">
-           <img src="https://source.unsplash.com/400x300/?stationery" class="w-full h-56 object-cover">
+           <img src="build/assets/ALATTULIS.jpg" class="w-full h-56 object-cover">
            <div class="p-6 text-center">
              <h4 class="font-bold text-lg text-[#002B5B]">Alat Tulis</h4>
              <p class="text-gray-600 text-sm mt-2">Kebutuhan kantor dan sekolah lengkap.</p>
