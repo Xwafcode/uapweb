@@ -11,13 +11,13 @@ class Transaction extends Model
 
     protected $guarded = ['id'];
 
-    // Relasi: Satu Transaksi punya Banyak Detail Barang
+
     public function details()
     {
         return $this->hasMany(TransactionDetail::class, 'transaction_id');
     }
 
-    // Relasi: Satu Transaksi milik Satu User
+    
     public function user()
     {
         return $this->belongsTo(User::class);

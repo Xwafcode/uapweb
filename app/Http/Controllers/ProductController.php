@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ProductController extends Controller
 {
-    // 1. LIST PRODUK (READ ALL)
+
     public function index(Request $request)
     {
         $limit   = $request->input('limit', 100);
@@ -34,7 +34,7 @@ class ProductController extends Controller
         ], 200);
     }
 
-    // 2. DETAIL PRODUK BY ID (READ ONE)
+
     public function show($id)
     {
         $product = Product::find($id);
@@ -49,8 +49,7 @@ class ProductController extends Controller
         ], 200);
     }
 
-    // --- TAMBAHAN PENTING UNTUK HALAMAN DETAIL ---
-    // 2b. DETAIL PRODUK BY SLUG (Untuk URL Cantik)
+
     public function showBySlug($slug)
     {
         $product = Product::where('slug', $slug)->first();
@@ -65,7 +64,7 @@ class ProductController extends Controller
         ], 200);
     }
 
-    // 3. TAMBAH PRODUK (CREATE)
+    
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [

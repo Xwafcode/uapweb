@@ -92,7 +92,7 @@
 
       <div id="produk-section">
         <h3 class="text-3xl font-bold text-[#002B5B] text-center mb-10">
-            🔥 Produk Populer (Real-Time Stock)
+            🔥 Produk Populer (wowo store)
         </h3>
 
         <div id="produkContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
@@ -172,16 +172,14 @@
             }
 
             json.data.data.forEach(p => {
-                // Gunakan image_url dari Accessor Laravel, atau placeholder jika null
                 const image = p.image_url ? p.image_url : 'https://placehold.co/400x300?text=No+Image';
-
-                // Format Rupiah
                 const price = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(p.price);
 
+            // Gunakan template literal dengan hati-hati agar tidak merusak HTML jika ada tanda kutip
                 container.innerHTML += `
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition flex flex-col h-full">
+                    <div onclick="handleProductAction(${p.id}, '${p.slug}')" class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition flex flex-col h-full cursor-pointer group">
                         <div class="h-48 overflow-hidden bg-gray-100">
-                            <img src="${image}" alt="${p.name}" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                            <img src="${image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
                         </div>
                         <div class="p-5 flex flex-col flex-grow">
                             <div class="flex justify-between items-start mb-2">
@@ -195,8 +193,8 @@
                                 <div class="flex justify-between items-center mb-3">
                                     <span class="font-bold text-xl text-[#002B5B]">${price}</span>
                                 </div>
-                                <button onclick="buyProduct(${p.id})" class="w-full bg-[#00AEEF] text-white font-bold py-2 rounded-lg hover:bg-[#0095CC] transition transform active:scale-95 shadow-md">
-                                    + Keranjang
+                                <button class="w-full bg-[#00AEEF] text-white font-bold py-2 rounded-lg hover:bg-[#0095CC] transition transform active:scale-95 shadow-md">
+                                    Lihat Detail
                                 </button>
                             </div>
                         </div>
@@ -206,9 +204,28 @@
 
         } catch (error) {
             console.error('Gagal ambil data:', error);
-            document.getElementById('produkContainer').innerHTML =
-                '<p class="col-span-full text-center text-red-500">Gagal memuat produk. Pastikan server backend berjalan.</p>';
+            document.getElementById('produkContainer').innerHTML = '<p class="col-span-full text-center text-red-500">Gagal memuat produk.</p>';
         }
+    }
+
+    function handleProductAction(productId, slug) {
+        if (!token) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Akses Terbatas',
+                text: 'Silakan login terlebih dahulu untuk melihat detail atau membeli produk!',
+                showCancelButton: true,
+                confirmButtonColor: '#002B5B',
+                confirmButtonText: 'Masuk Sekarang',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/login';
+                }
+            });
+            return;
+        }
+        window.location.href = `/dashboard/${slug}`;
     }
 
     // 3. Fungsi Beli (Logic Transaksi)

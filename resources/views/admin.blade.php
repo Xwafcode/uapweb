@@ -181,12 +181,10 @@
             }
 
             let url = `${API_URL}/products`;
-            // Jika POST biasa (Create) tidak perlu _method spoofing
 
             if (isEdit) {
                 url = `${API_URL}/products/${id}`;
-                // KITA HAPUS _method PUT KARENA ROUTE KITA SUDAH POST
-                // formData.append('_method', 'PUT');  <-- Hapus atau beri komentar baris ini
+
             }
 
             Swal.fire({ title: 'Menyimpan...', didOpen: () => Swal.showLoading() });
